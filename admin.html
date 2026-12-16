@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de citas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Panel privado de una barbería para gestionar las solicitudes de cita. El barbero inicia sesión, ve las citas por día y las acepta o rechaza, con un botón para avisar al cliente por WhatsApp, y abre o cierra las horas reservables de cada día en una rejilla. Estilo negro y arena con tipografía ancha.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/bb.webp">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/archivo.css">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0e;--p:#1b1a19;--p2:#262523;--ink:#e9e7e2;--mut:#aaa69e;--sand:#d8c6a2;--ok:#9fd29b;--no:#f0a39a;--w:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--w);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+button,.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:0;background:var(--p2);color:var(--ink);font:700 15px/1 var(--w);cursor:pointer;text-decoration:none;transition:background .2s,transform .15s}
+button:hover,.b:hover{background:#353330}
+button:active,.b:active{transform:scale(.96)}
+button:disabled{opacity:.5;cursor:default}
+.pri{background:var(--sand);color:var(--bg)}.pri:hover{background:#e6d7b8}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--bg)}
+.top img{width:30px}
+.top h1{font:900 20px/1 var(--w);font-stretch:125%;text-transform:uppercase;margin-right:auto}
+main{padding:8px max(3vw,16px) 64px;max-width:1100px;margin:0 auto}
+.demo{background:var(--p2);padding:10px 14px;margin-bottom:16px}
+form.login{max-width:380px;margin:12vh auto 0;display:grid;gap:14px}
+form.login h2{font:900 28px/1.05 var(--w);font-stretch:125%;text-transform:uppercase}
+label{display:grid;gap:6px;font-weight:700}
+input{font:400 16px/1.4 var(--w);padding:12px;border:0;background:var(--p2);color:var(--ink)}
+.err{color:var(--no);font-weight:700;min-height:1.5em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 20px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs b{font-weight:900}
+.day{margin-bottom:28px}
+.day h2{font:900 18px/1 var(--w);font-stretch:125%;text-transform:uppercase;color:var(--sand);margin-bottom:10px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 16px;align-items:center;background:var(--p);padding:14px 16px;margin-bottom:6px}
+.row .t{font:900 22px/1 var(--w);font-stretch:112%}
+.row .who b{font-size:17px}
+.row .who p{color:var(--mut)}
+.row .who .note{color:var(--ink);font-style:italic}
+.act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.st{font-weight:700;font-size:14px;padding:4px 8px;background:var(--p2)}
+.st.accepted{color:var(--ok)}.st.rejected{color:var(--no)}.st.pending{color:var(--sand)}
+.empty{padding:48px 0;color:var(--mut);font-size:18px}
+.views{display:flex;gap:6px;margin-bottom:8px}
+.views button{flex:1;max-width:220px;font-size:16px}
+.views button[aria-pressed=true],.hdays button[aria-pressed=true]{background:var(--sand);color:var(--bg)}
+.help{color:var(--mut);margin:12px 0 16px;max-width:60ch}
+.hdays{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scroll-snap-type:x proximity}
+.hdays button{flex:none;scroll-snap-align:start}
+.bulk{display:flex;gap:6px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.grid button{flex-direction:column;gap:2px;min-height:56px;font-size:17px}
+.grid button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid small{font-size:12px;font-weight:600;color:var(--sand)}
+.grid button[aria-pressed=true] small{color:#7a5d1f}
+@media(max-width:640px){.row{grid-template-columns:56px minmax(0,1fr)}.row .t{font-size:18px}.act{grid-column:1/-1;justify-content:stretch}.act>*{flex:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="img/bb.webp" alt="" width="30" height="35">
+  <h1>Panel de citas</h1>
+  <a class="b" href="index.html">← Volver a la web</a>
+  <button id="refresh" hidden>Actualizar</button>
+  <button id="logout" hidden>Salir</button>
+</header>
+<main id="app">
+  <form class="login" id="login">
+    <h2>Entrar</h2>
+    <label for="email">Email<input id="email" type="email" autocomplete="username" required></label>
+    <label for="pass">Contraseña<input id="pass" type="password" autocomplete="current-password" required></label>
+    <button class="pri" type="submit">Entrar</button>
+    <p class="err" id="lerr" role="alert"></p>
+  </form>
+  <section id="panel" hidden>
+    <p class="demo" id="demo" hidden>Modo demo: las citas son de ejemplo y los cambios no se guardan. Las horas que abras solo se ven en la web abierta en este mismo navegador.</p>
+    <div class="views" role="group" aria-label="Sección" id="views"><button type="button" data-v="citas" aria-pressed="true">Citas</button><button type="button" data-v="horas" aria-pressed="false">Horas abiertas</button></div>
+    <div id="vcitas">
+      <div class="tabs" role="group" aria-label="Filtrar citas" id="tabs"></div>
+      <div id="list" aria-live="polite"></div>
+    </div>
+    <div id="vhoras" hidden>
+      <p class="help">Elige un día y toca las horas que quieres abrir (blancas) o cerrar (grises). Se guarda al momento. En la web solo se pueden reservar las horas abiertas.</p>
+      <div class="tabs hdays" role="group" aria-label="Día" id="hdays"></div>
+      <div class="bulk"><button type="button" id="hall">Abrir todas</button><button type="button" id="hnone">Cerrar todas</button></div>
+      <div class="grid" id="hgrid" aria-live="polite"></div>
+    </div>
+    <p class="err" id="perr" role="alert"></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cfg = window.BB || {}, demo = !cfg.url;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fecha = s => { const [y,m,d] = s.split('-'); return new Date(y, m-1, d).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'}) };
+const ST = {pending:'Pendiente', accepted:'Aceptada', rejected:'Rechazada'};
+// Teléfonos españoles de 9 cifras se completan con +34; el resto se usa tal cual.
+const waNum = p => { let d = String(p).replace(/\D/g,''); if (d.startsWith('00')) d = d.slice(2); return d.length === 9 ? '34' + d : d };
+console.assert(waNum('600 11 22 33') === '34600112233' && waNum('+34 600112233') === '34600112233' && waNum('0044 7700 900123') === '447700900123', 'waNum');
+const waText = b => b.status === 'accepted'
+  ? `Hola ${b.name}, tu cita en Badillo Barber está confirmada: ${b.service}, el ${fecha(b.date)} a las ${b.time.slice(0,5)}. ¡Te esperamos!`
+  : `Hola ${b.name}, lo siento, el ${fecha(b.date)} a las ${b.time.slice(0,5)} no podemos atenderte. ¿Te viene bien otra hora? Puedes elegirla en la web.`;
+
+let token = null, rows = [], filter = 'pending', view = 'citas';
+
+// Horas que el barbero abre cada día (tabla open_slots). Claves 'AAAA-MM-DD HH:MM'.
+// shortcut: rejilla fija de 9:00 a 21:00 cada 30 min; cámbiala aquí si abre antes o cierra más tarde.
+const GRID = Array.from({length:25}, (_,i) => pad(9 + (i >> 1)) + ':' + (i % 2 ? '30' : '00'));
+console.assert(GRID[0] === '09:00' && GRID[1] === '09:30' && GRID[24] === '21:00', 'GRID');
+const HDIAS = 21;
+const hdays = () => { const t = new Date(); return Array.from({length:HDIAS}, (_,i) => ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate()+i))) };
+const corto = s => { const [y,m,d] = s.split('-'); return new Date(y, m-1, d).toLocaleDateString('es-ES', {weekday:'short', day:'numeric'}) };
+let open = new Set(), hday = null;
+
+async function loadOpen() {
+  const ds = hdays(); if (!ds.includes(hday)) hday = ds[0];
+  if (!demo) {
+    try { const r = await cfg.api(`/rest/v1/open_slots?select=date,time&date=gte.${ds[0]}&date=lte.${ds.at(-1)}`, {token}); open = new Set(r.map(o => o.date + ' ' + o.time.slice(0,5))) }
+    catch (e) { if (e.status === 401) return logout('La sesión ha caducado. Entra otra vez.'); $('#perr').textContent = 'No se han podido cargar las horas: ' + e.message; return }
+  } else if (!open.size) {
+    // Demo: las horas se guardan en este navegador para que la web de la vista previa las vea.
+    try { open = new Set(JSON.parse(localStorage.getItem('bb-demo-open')) || []) } catch {}
+    if (!open.size) { ['10:00','10:30','11:00','17:00','17:30','18:00','18:30'].forEach(t => open.add(ds[1] + ' ' + t)); demoSave() }
+  }
+  renderHoras();
+}
+function renderHoras() {
+  const ds = hdays(), n = d => GRID.filter(t => open.has(d + ' ' + t)).length;
+  $('#hdays').innerHTML = ds.map(d => `<button type="button" data-d="${d}" aria-pressed="${d === hday}">${esc(corto(d))} <b>${n(d)}</b></button>`).join('');
+  $('#hdays [aria-pressed=true]')?.scrollIntoView({block:'nearest', inline:'nearest'});
+  const booked = new Set(rows.filter(r => r.date === hday && r.status !== 'rejected').map(r => r.time.slice(0,5)));
+  $('#hgrid').innerHTML = GRID.map(t => `<button type="button" data-t="${t}" aria-pressed="${open.has(hday + ' ' + t)}" aria-label="${t} ${open.has(hday + ' ' + t) ? 'abierta' : 'cerrada'}">${t}${booked.has(t) ? '<small>reservada</small>' : ''}</button>`).join('');
+}
+async function setOpen(times, on) {
+  if (!times.length) return;
+  $$('#vhoras button').forEach(b => b.disabled = true); $('#perr').textContent = '';
+  try {
+    if (!demo) {
+      if (on) await cfg.api('/rest/v1/open_slots?on_conflict=date,time', {method:'POST', body:times.map(t => ({date:hday, time:t})), token, prefer:'return=minimal,resolution=ignore-duplicates'});
+      else await cfg.api(`/rest/v1/open_slots?date=eq.${hday}&time=in.${encodeURIComponent('(' + times.map(t => `"${t}"`).join(',') + ')')}`, {method:'DELETE', token});
+    }
+    times.forEach(t => on ? open.add(hday + ' ' + t) : open.delete(hday + ' ' + t));
+    if (demo) demoSave();
+  } catch (e) {
+    if (e.status === 401) return logout('La sesión ha caducado. Entra otra vez.');
+    $('#perr').textContent = 'No se ha podido guardar: ' + (e.code === '42501' ? 'esta cuenta no tiene permiso.' : e.message);
+  }
+  $('#hall').disabled = $('#hnone').disabled = false;
+  renderHoras();
+}
+function demoSave() { try { localStorage.setItem('bb-demo-open', JSON.stringify([...open])) } catch {} }
+function setView(v) {
+  view = v; $('#vcitas').hidden = v !== 'citas'; $('#vhoras').hidden = v !== 'horas';
+  $$('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  if (v === 'horas') loadOpen();
+}
+try { const s = JSON.parse(sessionStorage.getItem('bb-session')); if (s && s.exp > Date.now()) token = s.token } catch {}
+
+async function load() {
+  $('#perr').textContent = '';
+  if (demo) {
+    if (!rows.length) { const t = new Date(), d1 = ymd(t), d2 = ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate()+1));
+      rows = [
+        {id:1, date:d1, time:'17:00', name:'Javi R.', phone:'600 555 101', service:'Corte', note:'Skin fade como la última vez', status:'pending'},
+        {id:2, date:d1, time:'18:30', name:'Marcos', phone:'600 555 102', service:'Corte + barba', note:null, status:'accepted'},
+        {id:3, date:d2, time:'10:00', name:'Adri', phone:'600 555 103', service:'Completo', note:null, status:'pending'},
+        {id:4, date:d2, time:'12:30', name:'Leo (8 años)', phone:'600 555 104', service:'Corte + cejas', note:'Viene con su padre', status:'rejected'},
+      ] }
+  } else {
+    try { rows = await cfg.api(`/rest/v1/bookings?select=*&date=gte.${ymd(new Date())}&order=date,time`, {token}) }
+    catch (e) { if (e.status === 401) return logout('La sesión ha caducado. Entra otra vez.'); $('#perr').textContent = 'No se han podido cargar las citas: ' + e.message; return }
+  }
+  render();
+  if (view === 'horas') renderHoras();
+}
+
+function render() {
+  const n = k => rows.filter(r => k === 'all' || r.status === k).length;
+  $('#tabs').innerHTML = [['pending','Pendientes'],['accepted','Aceptadas'],['rejected','Rechazadas'],['all','Todas']]
+    .map(([k,l]) => `<button type="button" data-f="${k}" aria-pressed="${filter===k}">${l} <b>${n(k)}</b></button>`).join('');
+  const list = rows.filter(r => filter === 'all' || r.status === filter);
+  document.title = (n('pending') ? `(${n('pending')}) ` : '') + 'Panel de citas';
+  if (!list.length) { $('#list').innerHTML = `<p class="empty">${filter === 'pending' ? 'No hay solicitudes pendientes.' : 'No hay citas en esta lista.'}</p>`; return }
+  const days = [...new Set(list.map(r => r.date))];
+  $('#list').innerHTML = days.map(d => `<div class="day"><h2>${esc(fecha(d))}</h2>${list.filter(r => r.date === d).map(r => `
+    <div class="row">
+      <span class="t">${esc(r.time.slice(0,5))}</span>
+      <div class="who"><b>${esc(r.name)}</b> · ${esc(r.service)} <span class="st ${esc(r.status)}">${ST[r.status] || esc(r.status)}</span>
+        <p><a href="tel:${esc(r.phone.replace(/[^0-9+]/g,''))}">${esc(r.phone)}</a></p>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}</div>
+      <div class="act">${r.status === 'pending'
+        ? `<button class="pri" data-id="${r.id}" data-s="accepted">Aceptar</button><button data-id="${r.id}" data-s="rejected">Rechazar</button>`
+        : `<a class="b pri" href="https://wa.me/${waNum(r.phone)}?text=${encodeURIComponent(waText(r))}" target="_blank" rel="noopener">Avisar por WhatsApp</a><button data-id="${r.id}" data-s="pending">Deshacer</button>`}</div>
+    </div>`).join('')}</div>`).join('');
+}
+
+async function setStatus(id, status, btn) {
+  btn.disabled = true;
+  try {
+    if (!demo) { const r = await cfg.api(`/rest/v1/bookings?id=eq.${id}`, {method:'PATCH', body:{status}, token, prefer:'return=representation'});
+      if (!r?.length) throw new Error('Esta cuenta no tiene permiso para cambiar citas.') }
+    rows.find(r => r.id === id).status = status;
+    render();
+  } catch (e) {
+    if (e.status === 401) return logout('La sesión ha caducado. Entra otra vez.');
+    $('#perr').textContent = e.code === '23505' ? 'Ya hay otra cita activa a esa hora; recházala antes de deshacer esta.' : 'No se ha podido guardar: ' + e.message;
+    btn.disabled = false;
+  }
+}
+
+function show() {
+  const inside = demo || !!token;
+  $('#login').hidden = inside; $('#panel').hidden = !inside; $('#demo').hidden = !demo;
+  $('#refresh').hidden = !inside; $('#logout').hidden = !inside || demo;
+  if (inside) load();
+}
+function logout(msg) {
+  token = null; try { sessionStorage.removeItem('bb-session') } catch {}
+  $('#lerr').textContent = msg || ''; show();
+}
+
+$('#login').addEventListener('submit', async e => {
+  e.preventDefault(); $('#lerr').textContent = '';
+  try {
+    const r = await cfg.api('/auth/v1/token?grant_type=password', {method:'POST', body:{email:$('#email').value.trim(), password:$('#pass').value}});
+    token = r.access_token;
+    // shortcut: la sesión dura lo que el token (1 h por defecto) y no se renueva sola; luego pide entrar otra vez.
+    try { sessionStorage.setItem('bb-session', JSON.stringify({token, exp: Date.now() + r.expires_in*1000 - 60000})) } catch {}
+    $('#pass').value = ''; show();
+  } catch (err) { $('#lerr').textContent = err.status === 400 ? 'Email o contraseña incorrectos.' : 'No se ha podido entrar: ' + err.message }
+});
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; render() } });
+$('#list').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) setStatus(+b.dataset.id, b.dataset.s, b) });
+$('#refresh').addEventListener('click', () => { load(); if (view === 'horas') loadOpen() });
+$('#views').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) setView(b.dataset.v) });
+$('#hdays').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { hday = b.dataset.d; renderHoras() } });
+$('#hgrid').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setOpen([b.dataset.t], b.getAttribute('aria-pressed') !== 'true') });
+$('#hall').addEventListener('click', () => setOpen(GRID.filter(t => !open.has(hday + ' ' + t)), true));
+$('#hnone').addEventListener('click', () => setOpen(GRID.filter(t => open.has(hday + ' ' + t)), false));
+$('#logout').addEventListener('click', () => logout());
+setInterval(() => { if (!$('#panel').hidden && document.visibilityState === 'visible') load() }, 60000);
+show();
+}
+</script>
+</body>
+</html>

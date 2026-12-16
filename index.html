@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badillo Barber</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Web de una barbería con cabecera tipo póster streetwear en gris hormigón con grano, tipografía negra ultra ancha y fotos de cortes en blanco y negro. El visitante ve los cortes de la casa, los precios y pide cita eligiendo servicio, día y hora mientras se imprime un ticket con código de barras. Parecido a una landing de drop de moda urbana con reservas online.">
+<meta name="description" content="Badillo Barber. Fades, cortes clásicos y barba. Pide tu cita online y el barbero te la confirma por WhatsApp.">
+<link rel="icon" href="img/bb.webp">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/archivo.css">
+<style>
+:root{color-scheme:light;--con:#a3a09a;--con2:#8f8c86;--ink:#0f0f0e;--ink2:#1d1c1a;--sand:#d8c6a2;--sand2:#c9b58c;--bone:#e9e7e2;--mut:#262523;
+--wide:'Archivo',system-ui,sans-serif;--g:max(4vw,16px);--ease:cubic-bezier(.16,1,.3,1);--s:14px;--b:18px;--m:28px;--l:clamp(40px,5.4vw,80px);--x:min(11.4vw,176px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--con);color:var(--ink);font:400 var(--b)/1.55 var(--wide);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.d{font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.88}
+h2{font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;font-size:var(--l)}
+.band{padding:clamp(96px,12vw,200px) var(--g)}
+.wrap{max-width:1400px;margin-inline:auto}
+/* grano de hormigón sobre toda la página */
+body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.32;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+animation:grain .9s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-4%)}75%{transform:translate(-1%,3%)}}
+
+/* botones: rectos, un solo relleno */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bone);font:800 var(--s)/1 var(--wide);font-stretch:112%;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),background .2s,color .2s}
+.btn:hover{background:var(--sand);color:var(--ink)}
+.btn:active{transform:scale(.96)}
+.btn.s{background:var(--sand);color:var(--ink)}.btn.s:hover{background:var(--bone)}
+
+/* navegación */
+.nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:24px;padding:8px var(--g);background:var(--con)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 var(--b)/1 var(--wide);font-stretch:125%;text-transform:uppercase}
+.brand img{width:30px;height:auto;filter:brightness(.12)}
+.nav nav{flex:1;display:flex;justify-content:center;gap:28px}
+.nav nav a{position:relative;font-weight:600;text-decoration:none;padding:12px 0}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+.nav nav a:hover::after{transform:none}
+
+/* portada */
+.hero{position:relative;height:calc(100svh - 64px);min-height:600px;overflow:hidden}
+.word{position:absolute;left:-1vw;bottom:0;z-index:1;margin:0;font:900 26vw/.78 var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em;white-space:nowrap;bottom:-.125em}
+.hero{--pw:min(30vw,460px,48svh)}
+.hero .bg{position:absolute;z-index:0;right:7vw;bottom:0;height:96%;width:auto;max-width:none;pointer-events:none}
+.hpics{position:absolute;z-index:2;left:50%;bottom:10vw;width:var(--pw);aspect-ratio:20/21;margin:0 0 0 calc(var(--pw)/-2);overflow:hidden;background:var(--ink)}
+.hpics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hcopy{position:absolute;z-index:2;left:var(--g);top:30%;width:min(300px,calc(50% - var(--pw)/2 - var(--g) - 24px))}
+.hcopy .lead{font:900 var(--m)/1 var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.count{position:absolute;z-index:2;top:calc(100% - 10vw - var(--pw)*1.05);left:calc(50% + var(--pw)/2 + 20px);writing-mode:vertical-rl;font:800 var(--b)/1 var(--wide);font-stretch:112%;display:flex;gap:18px;align-items:center;white-space:nowrap}
+.count .hname{font-weight:600;font-stretch:100%}
+.tag{display:inline-block;background:var(--ink);color:var(--con);padding:6px 12px 4px;font:900 var(--m)/1 var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+
+/* cinta */
+.marquee{background:var(--ink);color:var(--sand);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-flex;gap:40px;padding-right:40px;font:900 var(--m)/1 var(--wide);font-stretch:125%;text-transform:uppercase;animation:tape 26s linear infinite}
+@keyframes tape{to{transform:translateX(-100%)}}
+
+/* cortes */
+.cortes{background:var(--ink);color:var(--bone);padding-top:clamp(72px,8vw,140px)}
+.cortes h2{font-size:var(--m);margin-bottom:48px;color:var(--sand)}
+.idx{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--g);align-items:start}
+.names{list-style:none;padding:0}
+.names a{display:flex;flex-direction:column;gap:4px;padding:12px 0;text-decoration:none;color:#77736c;transition:color .25s,transform .4s var(--ease)}
+.names a b{font:900 var(--l)/1 var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.names a span{font-size:var(--s);color:var(--bone)}
+.names a.on,.names a:hover,.names a:focus-visible{color:var(--bone);transform:translateX(12px)}
+.names a.on b{color:var(--sand)}
+.names .m{display:none}
+.frame{position:sticky;top:15vh;aspect-ratio:4/5;overflow:hidden;background:var(--ink2)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .35s,transform 1.2s var(--ease)}
+.frame img.on{opacity:1;transform:none}
+.frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:var(--ink);font-size:var(--s);color:var(--bone)}
+.cortes .note{margin-top:40px;color:var(--bone);font-size:var(--s);max-width:60ch}
+
+/* precios */
+.precios{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.plan{min-height:90svh;padding:40px var(--g);display:grid;grid-template-rows:auto auto 1fr auto;gap:20px}
+.plan:first-child{background:var(--con2)}
+.plan:last-child{background:var(--sand)}
+.plan h3{font:900 var(--l)/.95 var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.plan p{font-size:var(--m);line-height:1.2;max-width:22ch}
+.plan .inc{font-size:var(--b);line-height:1.55;max-width:44ch;align-self:end}
+.plan .row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.price{font:900 var(--x)/.8 var(--wide);font-stretch:125%;letter-spacing:-.04em}
+.price small{font-size:var(--b);letter-spacing:0;margin-left:6px}
+.mas{background:var(--ink);color:var(--bone)}
+.mas h2{color:var(--sand);margin-bottom:40px}
+.mas ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g)}
+.mas li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:18px 0;font:800 var(--m)/1.1 var(--wide);font-stretch:110%}
+.mas li:nth-child(4n+1),.mas li:nth-child(4n+2){background:var(--ink2);margin-inline:-14px;padding-inline:14px}
+.mas li span{grid-column:1/-1;font-size:var(--b);font-weight:400;font-stretch:100%}
+.mas li em{font-style:normal;color:var(--sand)}
+.mas .note{margin-top:32px;font-size:var(--s)}
+
+/* reserva */
+.reserva .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g);align-items:start}
+.reserva h2{margin-bottom:16px}
+.reserva .intro{max-width:52ch;margin-bottom:40px}
+fieldset{border:0;padding:0;margin:0 0 36px}
+legend{font:900 var(--b)/1 var(--wide);font-stretch:125%;text-transform:uppercase;margin-bottom:14px;padding:0}
+.chips{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.chips.t{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 12px;background:var(--con2);cursor:pointer;font-weight:700;line-height:1.2;transition:background .2s,color .2s,transform .2s var(--ease)}
+.chips label small{font-weight:400;font-size:var(--s)}
+.chips label:hover{background:var(--bone)}
+.chips label:active{transform:scale(.96)}
+.chips input:checked+label{background:var(--ink);color:var(--sand)}
+.chips input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+.chips input:disabled+label{background:transparent;color:#5d5b57;text-decoration:line-through;cursor:not-allowed}
+.empty{padding:14px 0;color:var(--mut)}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld{display:grid;gap:6px;font-weight:700}
+.fld.w{grid-column:1/-1}
+.fld input,.fld textarea{font:400 16px/1.4 var(--wide);padding:13px 14px;border:0;background:var(--bone);color:var(--ink);border-radius:0}
+.fld textarea{min-height:84px;resize:vertical}
+.fld small{font-weight:400;font-size:var(--s);color:var(--mut)}
+.rgpd{font-size:var(--s);color:var(--mut);margin-top:16px;max-width:70ch}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:12px;font-size:16px;font-weight:600;cursor:pointer}
+.chk input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink)}
+.rgpd a,.chk a{text-underline-offset:3px}
+.lnk{display:flex;gap:0 16px;flex-wrap:wrap}.lnk a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.legal summary{display:flex;align-items:center;min-height:44px}
+.send{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#msg{font-weight:700;min-height:1.5em}
+#msg.err{color:#6b0f0f}
+.ticket{position:sticky;top:96px;background:var(--bone);padding:24px;display:grid;gap:16px;transform-origin:50% 0}
+.ticket header{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ticket header img{width:44px;filter:brightness(.12)}
+.ticket header b{font:900 var(--b)/1 var(--wide);font-stretch:125%;text-transform:uppercase}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;padding:16px;margin-inline:-24px;background:var(--sand)}
+.ticket dt{color:var(--mut)}
+.ticket dd{font-weight:800;text-align:right;overflow-wrap:anywhere}
+.ticket .tot dd{font:900 var(--m)/1 var(--wide);font-stretch:125%}
+.bars{display:flex;align-items:stretch;gap:2px;height:64px}
+.bars i{background:var(--ink);transform-origin:50% 100%;animation:bar .5s var(--ease) both;animation-delay:calc(var(--i)*12ms)}
+@keyframes bar{from{transform:scaleY(0)}}
+.code{display:flex;justify-content:space-between;font-size:var(--s)}
+.ticket .tag{margin-left:auto;font-size:var(--b)}
+.stamp{position:absolute;right:20px;bottom:56px;border:4px solid #7a1414;color:#7a1414;padding:6px 12px;font:900 var(--m)/1 var(--wide);font-stretch:125%;text-transform:uppercase;transform:rotate(-8deg)}
+.stamp.go{animation:stamp .45s var(--ease) both}
+@keyframes stamp{from{transform:rotate(-8deg) scale(2.2);opacity:0}}
+
+/* dónde */
+.donde{background:var(--sand);color:var(--ink);padding:0}
+.donde>*{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:150px;padding:20px var(--g);font:400 var(--l)/1 var(--wide);font-stretch:112%;letter-spacing:-.03em;text-decoration:none}
+.donde>:nth-child(even){background:var(--sand2)}
+.donde h2{font:900 var(--l)/1 var(--wide);font-stretch:125%}
+.donde h2 img{width:clamp(64px,8vw,120px);height:clamp(64px,8vw,120px);object-fit:cover;border-radius:50%;align-self:center}
+.donde a:hover{background:var(--ink);color:var(--sand)}
+.donde .go{display:inline-grid;place-items:center;width:.9em;height:.9em;border-radius:50%;background:var(--ink);color:var(--sand);font-size:1em;transition:transform .3s var(--ease)}
+.donde a:hover .go{transform:rotate(-45deg);background:var(--sand);color:var(--ink)}
+.donde .note{min-height:0;padding-block:12px;font-size:var(--s);letter-spacing:0;font-stretch:100%}
+
+/* pie */
+footer{position:relative;overflow:hidden;background:var(--ink);color:var(--bone);min-height:100svh;padding:clamp(72px,10vw,160px) var(--g) 0;display:grid;grid-template-rows:auto 1fr auto auto}
+.fgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,2fr) minmax(0,3fr);gap:var(--g)}
+.fgrid h2{color:var(--sand);margin-bottom:28px}
+.fgrid ul{grid-column:3;list-style:none;padding:0;display:grid;gap:10px;align-content:start}
+.fgrid ul a{text-decoration:none;font-weight:600}.fgrid ul a:hover{color:var(--sand)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:var(--s);padding-bottom:12px;align-self:end}
+.legal details{max-width:70ch}.legal summary{cursor:pointer}
+.legal details p{margin-top:8px}
+.big{font:900 28vw/.8 var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em;white-space:nowrap;color:var(--sand);transform:translateY(22%);margin-left:-.04em}
+
+@media (max-width:900px){
+ .nav nav{display:none}.nav{justify-content:space-between}
+ .hero{height:calc(100svh - 64px);min-height:440px;display:flex;flex-direction:column;padding:20px var(--g) 0}
+ .hcopy,.hpics,.count{position:relative;inset:auto;width:auto;margin:0;transform:none}
+ .hcopy .lead{font-size:24px}
+ .hpics{flex:0 1 auto;min-height:140px;width:56vw;aspect-ratio:4/5;align-self:flex-start;margin-top:16px}
+ .count{writing-mode:horizontal-tb;align-self:flex-start;margin:10px 0 calc(22vw + 16px);flex-wrap:wrap;gap:12px}
+ .word{font-size:34vw}
+ .hero .bg{right:-10vw;height:76%}
+ .idx{grid-template-columns:minmax(0,1fr)}
+ .frame{display:none}
+ .names .m{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin-top:40px}
+ .names a{color:var(--bone)}
+ .names a b{font-size:9.5vw}
+ .precios{grid-template-columns:minmax(0,1fr)}
+ .plan{min-height:0;grid-template-rows:auto;gap:24px;padding-block:64px}.plan:last-child{order:-1}
+ .price{font-size:24vw}
+ .plan .row .btn{width:100%}
+ .plan p{font-size:var(--b)}
+ .mas ul{grid-template-columns:minmax(0,1fr)}
+ .mas li:nth-child(4n+1),.mas li:nth-child(4n+2){background:none}
+ .mas li:nth-child(odd){background:var(--ink2);margin-inline:-14px;padding-inline:14px}
+ .reserva .wrap{grid-template-columns:minmax(0,1fr)}
+ .ticket{position:relative;top:0}
+ .donde>*,.donde h2{min-height:84px;font-size:9vw}
+ .fgrid{grid-template-columns:minmax(0,1fr)}
+ .fgrid ul{grid-column:auto;display:flex;flex-wrap:wrap;gap:16px}
+ .big{font-size:34vw}
+}
+@media (max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Badillo Barber, inicio"><img src="img/bb.webp" alt="" width="30" height="35">Badillo</a>
+  <nav aria-label="Secciones"><a href="#cortes">Cortes</a><a href="#precios">Precios</a><a href="#donde">Dónde</a></nav>
+  <a class="btn" href="#reserva">Pedir cita</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <img class="bg" src="img/barbero.webp" alt="" width="624" height="1600">
+  <h1 class="word" aria-label="Badillo Barber, barbería">Badillo</h1>
+  <div class="hcopy">
+    <p class="lead">Fades, clásicos y barba. Pide tu cita online.</p>
+  </div>
+  <figure class="hpics" id="hpics"><img src="img/high-fade.jpg" alt="High fade visto desde atrás"></figure>
+  <p class="count"><span class="hname" id="hname">High fade</span></p>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>High fade · Mid fade · Low fade · Taper · Mohicano · Diseños · Clásico · Barba · Cejas ·</div><div>High fade · Mid fade · Low fade · Taper · Mohicano · Diseños · Clásico · Barba · Cejas ·</div></div>
+
+<section class="cortes band" id="cortes">
+  <div class="wrap">
+    <h2>Cortes de la casa</h2>
+    <div class="idx">
+      <ul class="names" id="names"></ul>
+      <figure class="frame" id="frame"><figcaption id="cap"></figcaption></figure>
+    </div>
+    <p class="note">Fotos de referencia de cada estilo; los créditos están al pie de la página.</p>
+  </div>
+</section>
+
+<section id="precios" aria-labelledby="ph">
+  <h2 id="ph" hidden>Precios</h2>
+  <div class="precios">
+    <article class="plan" data-svc="Corte" data-p="8">
+      <h3>Corte</h3>
+      <p>Fade, taper, clásico o a tijera: el corte que pidas.</p>
+      <p class="inc"><b>Del 23 al 31 de diciembre todos los servicios cuestan 10 €</b> por la demanda de las fiestas.</p>
+      <div class="row"><span class="price"><span class="n">8</span><small>€</small></span><a class="btn" href="#reserva" data-pick="Corte">Reservar corte</a></div>
+    </article>
+    <article class="plan" data-svc="Completo" data-p="10">
+      <h3>Completo</h3>
+      <p>Corte, barba y cejas en una sola cita.</p>
+      <div class="row"><span class="price"><span class="n">10</span><small>€</small></span><a class="btn" href="#reserva" data-pick="Completo">Reservar completo</a></div>
+    </article>
+  </div>
+  <div class="mas band">
+    <div class="wrap">
+      <h2>Más servicios</h2>
+      <ul>
+        <li data-svc="Corte + barba" data-p="9">Corte + barba <em>9 €</em><span>El corte y la barba arreglada</span></li>
+        <li data-svc="Corte + cejas" data-p="9">Corte + cejas <em>9 €</em><span>El corte y las cejas perfiladas</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="reserva band" id="reserva">
+  <div class="wrap">
+    <form id="f" novalidate>
+      <h2>Pide tu cita</h2>
+      <p class="intro">Elige servicio, día y hora. La solicitud le llega al barbero, que la acepta o te propone otra hora por WhatsApp.</p>
+      <fieldset><legend>Servicio</legend><div class="chips" id="svc"></div></fieldset>
+      <fieldset><legend>Día</legend><div class="chips" id="days"></div></fieldset>
+      <fieldset><legend>Hora</legend><div class="chips t" id="times" aria-live="polite"></div></fieldset>
+      <fieldset><legend>Tus datos</legend>
+        <div class="f2">
+          <label class="fld" for="nombre">Nombre<input id="nombre" name="nombre" autocomplete="name" required minlength="2" maxlength="60"></label>
+          <label class="fld" for="tel">WhatsApp o teléfono<input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ]{9,16}" aria-describedby="telh"><small id="telh">Te confirmamos la cita por aquí.</small></label>
+          <label class="fld w" for="nota">Algo que debamos saber (opcional)<textarea id="nota" name="nota" maxlength="300"></textarea></label>
+        </div>
+        <p class="rgpd">Badillo Barber usa tus datos solo para gestionar tu cita y avisarte por WhatsApp; se borran 12 meses después. Puedes acceder a ellos, corregirlos o borrarlos cuando quieras. Más información en la <a href="legal.html#privacidad">política de privacidad</a>.</p>
+        <label class="chk" for="acepto"><input type="checkbox" id="acepto" name="acepto" required><span>He leído la <a href="legal.html#privacidad">política de privacidad</a> y acepto las <a href="legal.html#condiciones">condiciones de reserva</a>.</span></label>
+      </fieldset>
+      <div class="send"><button class="btn" type="submit" id="go">Enviar solicitud</button><p id="msg" role="status"></p></div>
+    </form>
+    <aside class="ticket" id="ticket" aria-label="Resumen de tu cita">
+      <header><img src="img/bb.webp" alt="" width="44" height="52"><b>Badillo Barber</b><span class="tag">Barbershop</span></header>
+      <dl>
+        <dt>Servicio</dt><dd id="tS">—</dd>
+        <dt>Día</dt><dd id="tD">—</dd>
+        <dt>Hora</dt><dd id="tH">—</dd>
+        <dt>Nombre</dt><dd id="tN">—</dd>
+        <div class="tot" style="display:contents"><dt>Total</dt><dd id="tP">—</dd></div>
+      </dl>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <div class="code"><span id="tC">Nº 000000</span><span>Pago en la barbería</span></div>
+      <div class="stamp" id="stamp" hidden>Pendiente</div>
+    </aside>
+  </div>
+</section>
+
+<section class="donde" id="donde">
+  <h2>Badillo Barber <img src="img/poste.jpg" width="550" height="1200" alt="Poste de barbero en una fachada" loading="lazy"></h2>
+  <a href="https://www.google.com/maps/search/?api=1&query=Calle+Sevilla+89+29400+Ronda" rel="noopener">Calle Sevilla, 89, 4º</a>
+  <p>29400 Ronda</p>
+  <a href="tel:+34656923011">656 923 011</a>
+  <a id="wa" href="https://wa.me/34656923011" rel="noopener">Escríbenos <span class="go" aria-hidden="true">→</span></a>
+</section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div><h2>Reserva tu silla</h2><a class="btn s" href="#reserva">Pedir cita</a></div>
+    <ul>
+      <li><a href="https://www.instagram.com/badiillobarber/" rel="noopener">Instagram</a></li>
+      <li><a id="wa2" href="https://wa.me/34656923011" rel="noopener">WhatsApp</a></li>
+    </ul>
+  </div>
+  <div></div>
+  <div class="legal">
+    <span>© <span id="y">2026</span> Badillo Barber</span>
+    <nav class="lnk" aria-label="Legal"><a href="legal.html#aviso-legal">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#condiciones">Condiciones de reserva</a></nav>
+    <details><summary>Créditos de las fotos</summary>
+      <p>Fotos de los cortes: trabajos de Badillo Barber. Poste: <a href="https://commons.wikimedia.org/wiki/File:Barber_pole_-_San_Francisco,_CA.jpg">Barber pole, San Francisco</a>, Daderot, CC0, en blanco y negro.</p>
+    </details>
+  </div>
+  <p class="big" aria-hidden="true">Badillo</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cfg = window.BB || {}, demo = !cfg.url;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Cortes: cambia img por las fotos propias (misma carpeta img/) y listo.
+const CORTES = [
+  {n:'High fade', d:'Degradado alto, casi hasta la coronilla', img:'high-fade.jpg', cap:'High fade visto desde atrás'},
+  {n:'Mid fade', d:'Degradado a media altura', img:'mid-fade.jpg', cap:'Mid fade con flequillo texturizado'},
+  {n:'Low fade', d:'Degradado bajo, pegado a la oreja y la nuca', img:'low-fade.jpg', cap:'Low fade con volumen arriba'},
+  {n:'Taper fade', d:'Degradado solo en patillas y nuca', img:'taper-fade.jpg', cap:'Taper fade con pelo rizado'},
+  {n:'Mohicano', d:'Laterales degradados y volumen en el centro', img:'mohicano.jpg', cap:'Mohicano con degradado alrededor de la oreja'},
+  {n:'Diseño', d:'Líneas y dibujos a navaja', img:'diseno.jpg', cap:'Diseño de ondas rapado en la nuca'},
+  {n:'Clásico', d:'Tijera y degradado suave', img:'clasico.jpg', cap:'Corte clásico con flequillo largo'},
+  {n:'Barba', d:'Arreglo y perfilado', img:'barba.jpg', cap:'Barba perfilada con fade en el lateral'},
+];
+
+// Horario: 0 = domingo. shortcut: un solo horario fijo por día de la semana; si hay festivos o turnos partidos, añadirlos aquí.
+const HORARIO = {1:['10:00','20:00'],2:['10:00','20:00'],3:['10:00','20:00'],4:['10:00','20:00'],5:['10:00','20:00'],6:['10:00','14:00']};
+const PASO = 30, DIAS = 14;
+const DN = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const mins = s => { const [h,m] = s.split(':'); return h*60 + +m };
+const hhmm = m => pad(m/60|0) + ':' + pad(m%60);
+// shortcut: cada cita ocupa un hueco de 30 min aunque el servicio dure más; el barbero rechaza si no le cuadra.
+function slots(d, now = new Date()) {
+  const h = HORARIO[d.getDay()]; if (!h) return [];
+  const hoy = ymd(d) === ymd(now), ya = now.getHours()*60 + now.getMinutes() + 30, out = [];
+  for (let m = mins(h[0]); m + PASO <= mins(h[1]); m += PASO) if (!hoy || m >= ya) out.push(hhmm(m));
+  return out;
+}
+console.assert(slots(new Date(2026,11,14), new Date(2026,0,1)).length === 20 && slots(new Date(2026,11,13), new Date(2026,0,1)).length === 0 && slots(new Date(2026,11,12), new Date(2026,0,1)).length === 8 && slots(new Date(2026,11,14,15), new Date(2026,11,14,15)).join() === '15:30,16:00,16:30,17:00,17:30,18:00,18:30,19:00,19:30', 'slots');
+
+{
+  const now = new Date();
+  $('#y').textContent = now.getFullYear();
+  if (cfg.whatsapp) for (const a of ['#wa','#wa2']) $(a).href = 'https://wa.me/' + cfg.whatsapp;
+}
+
+// Índice de cortes
+$('#names').innerHTML = CORTES.map((c,i) => `<li><img class="m" src="img/${esc(c.img)}" alt="${esc(c.cap)}" loading="lazy"><a href="#reserva" data-i="${i}" class="${i?'':'on'}"><b>${esc(c.n)}</b><span>${esc(c.d)}</span></a></li>`).join('');
+$('#frame').insertAdjacentHTML('afterbegin', CORTES.map((c,i) => `<img src="img/${esc(c.img)}" alt="${esc(c.cap)}" loading="lazy" class="${i?'':'on'}">`).join(''));
+const show = i => { $$('#names a').forEach((a,j) => a.classList.toggle('on', i===j)); $$('#frame img').forEach((m,j) => m.classList.toggle('on', i===j)); $('#cap').textContent = CORTES[i].cap };
+show(0);
+$$('#names a').forEach(a => { const i = +a.dataset.i; a.addEventListener('mouseenter', () => show(i)); a.addEventListener('focus', () => show(i)); });
+
+// Reserva
+const SVC = $$('[data-svc]').map(e => ({n:e.dataset.svc, p:+e.dataset.p}));
+// Temporada alta: del 23 al 31 de diciembre todos los servicios cuestan 10 € (fechas MM-DD, se repite cada año).
+const ALTA = {desde:'12-23', hasta:'12-31', precio:10};
+const precio = (s, day) => day && day.slice(5) >= ALTA.desde && day.slice(5) <= ALTA.hasta ? ALTA.precio : s.p;
+console.assert(precio({p:8}, '2026-12-23') === 10 && precio({p:8}, '2026-12-22') === 8 && precio({p:9}, '2026-12-31') === 10 && precio({p:9}, '2027-01-02') === 9 && precio({p:8}) === 8, 'precio');
+$('#svc').innerHTML = SVC.map((s,i) => `<input type="radio" name="svc" id="s${i}" value="${esc(s.n)}"${i?'':' checked'}><label for="s${i}">${esc(s.n)}<small class="pp">${s.p} €</small></label>`).join('');
+// Horas abiertas: las elige el barbero en su panel (tabla open_slots). En modo demo salen del HORARIO de ejemplo.
+let days = [], OPEN = {};
+const libres = (v, now = new Date()) => { const ya = now.getHours()*60 + now.getMinutes() + 30; return (OPEN[v] || []).filter(t => v !== ymd(now) || mins(t) >= ya) };
+OPEN = {'2026-12-14':['10:00','15:30','16:00']}; console.assert(libres('2026-12-14', new Date(2026,11,14,15)).join() === '15:30,16:00' && !libres('2026-12-15', new Date(2026,11,14,15)).length, 'libres'); OPEN = {};
+const fd = d => `${DN[d.getDay()]} ${d.getDate()}`;
+async function loadDays() {
+  const t = new Date(), hasta = ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate()+40)); let fallo = false;
+  OPEN = {};
+  if (demo) { let d = null; try { d = JSON.parse(localStorage.getItem('bb-demo-open')) } catch {}
+    // Demo: usa las horas abiertas en el panel de este navegador; si no hay, el HORARIO de ejemplo.
+    if (Array.isArray(d)) for (const k of d.sort()) { const [v, h] = k.split(' '); (OPEN[v] ||= []).push(h) }
+    else for (let i = 0; i < 40; i++) { const x = new Date(t.getFullYear(), t.getMonth(), t.getDate()+i); OPEN[ymd(x)] = slots(x, new Date(0)) } }
+  else try { for (const o of await cfg.api(`/rest/v1/open_slots?select=date,time&date=gte.${ymd(t)}&date=lte.${hasta}&order=date,time`) || []) (OPEN[o.date] ||= []).push(o.time.slice(0,5)) }
+  catch { fallo = true }
+  days = Object.keys(OPEN).sort().filter(v => libres(v).length).slice(0, DIAS).map(v => { const [y,m,d] = v.split('-'); return new Date(y, m-1, d) });
+  $('#days').innerHTML = days.length ? days.map((d,i) => `<input type="radio" name="day" id="d${i}" value="${ymd(d)}"${i?'':' checked'}><label for="d${i}">${fd(d)}<small>${d.toLocaleDateString('es-ES',{month:'long'})}</small></label>`).join('')
+    : `<p class="empty">${fallo ? 'No se han podido cargar las horas.' : 'Ahora mismo no hay horas abiertas.'} Escríbenos por WhatsApp y te buscamos hueco.</p>`;
+  if (days.length) loadTimes(); else { $('#times').innerHTML = ''; paint() }
+}
+
+async function taken(date) {
+  if (demo) return [];
+  try { return await cfg.api('/rest/v1/rpc/taken_slots', {method:'POST', body:{d:date}}) || [] }
+  catch { return [] }
+}
+let seq = 0;
+async function loadTimes() {
+  const v = $('input[name=day]:checked')?.value; if (!v) return;
+  const n = ++seq;
+  $('#times').innerHTML = '<p class="empty">Mirando huecos…</p>';
+  const busy = new Set(await taken(v)); if (n !== seq) return;
+  const s = libres(v);
+  $('#times').innerHTML = s.length ? s.map((t,i) => `<input type="radio" name="time" id="h${i}" value="${t}"${busy.has(t)?' disabled':''}><label for="h${i}">${t}${busy.has(t)?'<small>ocupada</small>':''}</label>`).join('') : '<p class="empty">Ya no quedan horas este día.</p>';
+  paint();
+}
+
+// Ticket que se imprime en vivo
+const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 };
+let last = '';
+function paint() {
+  const f = new FormData($('#f')), s = SVC.find(x => x.n === f.get('svc')), day = f.get('day'), time = f.get('time'), nom = f.get('nombre').trim();
+  $('#tS').textContent = s ? s.n : '—';
+  $('#tD').textContent = day ? fd(days.find(x => ymd(x) === day)) : '—';
+  $('#tH').textContent = time || '—';
+  $('#tN').textContent = nom || '—';
+  $('#tP').textContent = s ? precio(s, day) + ' €' : '—';
+  $$('#svc .pp').forEach((e,i) => e.textContent = precio(SVC[i], day) + ' €');
+  const key = [s?.n, day, time, nom].join('|');
+  if (key === last) return; last = key;
+  let h = hash(key); const bars = [];
+  for (let i = 0; i < 46; i++) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; bars.push(`<i style="flex:${1 + h % 4};--i:${i}${h % 5 ? '' : ';background:none'}"></i>`) }
+  $('#bars').innerHTML = bars.join('');
+  $('#tC').textContent = 'Nº ' + String(hash(key) % 1e6).padStart(6,'0');
+}
+$('#f').addEventListener('input', e => { if (e.target.name === 'day') loadTimes(); paint(); $('#stamp').hidden = true });
+$$('[data-pick]').forEach(a => a.addEventListener('click', () => { const r = $$('input[name=svc]').find(x => x.value === a.dataset.pick); if (r) { r.checked = true; paint() } }));
+loadDays();
+// Entrada escondida al panel (sin enlace visible para los clientes): la web + #barbero.
+const alPanel = () => { if (location.hash === '#barbero') location.href = 'admin.html' };
+alPanel(); addEventListener('hashchange', alPanel);
+addEventListener('storage', e => { if (demo && e.key === 'bb-demo-open') loadDays() });
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), msg = $('#msg');
+  const say = (t, err) => { msg.textContent = t; msg.className = err ? 'err' : '' };
+  const row = {service:f.get('svc'), date:f.get('day'), time:f.get('time'), name:f.get('nombre').trim(), phone:f.get('tel').trim(), note:f.get('nota').trim() || null};
+  if (!row.date) return say('Elige un día.', 1);
+  if (!row.time) return say('Elige una hora.', 1);
+  if (!$('#nombre').checkValidity()) { $('#nombre').focus(); return say('Escribe tu nombre.', 1) }
+  if (!$('#tel').checkValidity()) { $('#tel').focus(); return say('Revisa el teléfono: solo números, mínimo 9.', 1) }
+  if (!$('#acepto').checked) { $('#acepto').focus(); return say('Marca la casilla de privacidad para enviar la solicitud.', 1) }
+  $('#go').disabled = true; say('Enviando…');
+  try {
+    if (!demo) await cfg.api('/rest/v1/bookings', {method:'POST', body:row, prefer:'return=minimal'});
+    const st = $('#stamp'); st.hidden = false; st.classList.remove('go'); void st.offsetWidth; st.classList.add('go');
+    say(demo ? 'Modo demo: la solicitud no se ha guardado.' : `Listo, ${row.name}. Te confirmamos por WhatsApp en cuanto el barbero la vea.`);
+  } catch (err) {
+    if (err.status === 409 || err.code === '23505') { say('Esa hora se acaba de ocupar. Elige otra.', 1); loadTimes() }
+    else if (err.code === '42501') { say('Esa hora ya no está disponible. Elige otra.', 1); loadDays() }
+    else say('No se ha podido enviar. Prueba otra vez o escríbenos por WhatsApp.', 1);
+  } finally { $('#go').disabled = false }
+});
+
+// Motion
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (window.gsap && window.ScrollTrigger && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  const E = 'expo.out';
+  // Hero: se queda fijo y pasa las fotos de los cortes mientras la palabra se desliza
+  const H = CORTES.map(c => ({img:c.img, cap:c.n}));
+  $('#hpics').insertAdjacentHTML('beforeend', H.slice(1).map(c => `<img src="img/${esc(c.img)}" alt="" style="clip-path:inset(100% 0 0 0)">`).join(''));
+  const imgs = $$('#hpics img'), word = $('.word');
+  // también en onRefresh: si la página carga oculta (visor, pestaña de fondo) el nombre no se actualizaba
+  const cuenta = st => { const i = Math.min(H.length - 1, Math.round(st.progress * (H.length - 1) + .2)); $('#hname').textContent = H[i].cap };
+  gsap.timeline({defaults:{ease:E}})
+    .from(word, {yPercent:70, duration:1.1})
+    .from('#hpics', {clipPath:'inset(100% 0 0 0)', duration:1.1}, .1)
+    .from('.hcopy>*,.count', {y:20, duration:.7, stagger:.05}, 0)
+    .from('.hero .bg', {yPercent:8, autoAlpha:0, duration:1.4}, 0);
+  const tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{trigger:'.hero', start:'top 64px', end:() => '+=' + innerHeight * .7 * (H.length - 1), pin:true, scrub:true, invalidateOnRefresh:true, onUpdate:cuenta, onRefresh:cuenta}});
+  tl.to('.hero .bg', {xPercent:-12, duration:H.length - 1}, 0);
+  tl.to(word, {x:() => Math.min(0, innerWidth - word.scrollWidth - innerWidth * .02), duration:H.length - 1}, 0);
+  imgs.slice(1).forEach((m,i) => { tl.to(m, {clipPath:'inset(0% 0 0 0)', duration:1}, i).fromTo(imgs[i], {scale:1}, {scale:1.12, duration:1}, i) });
+  const once = (t, vars, trig) => gsap.from(t, {...vars, ease:E, scrollTrigger:{trigger:trig || t, start:'top 88%', once:true}});
+  once('.cortes h2', {y:24, autoAlpha:0, duration:.8});
+  once('#names li', {x:-60, autoAlpha:0, duration:.9, stagger:.07}, '#names');
+  once('.frame', {clipPath:'inset(100% 0 0 0)', duration:1.3}, '.idx');
+  $$('.plan').forEach(p => {
+    once(p.querySelectorAll('h3,p,.btn'), {y:28, autoAlpha:0, duration:.8, stagger:.08}, p);
+    const n = p.querySelector('.n'), to = +n.textContent, o = {v:0};
+    gsap.to(o, {v:to, duration:1.4, ease:'power3.out', scrollTrigger:{trigger:p, start:'top 70%', once:true}, onUpdate:() => n.textContent = Math.round(o.v)});
+  });
+  once('.mas h2', {y:24, autoAlpha:0, duration:.8});
+  once('.mas li', {y:24, autoAlpha:0, duration:.7, stagger:.06}, '.mas ul');
+  once('.reserva h2,.reserva .intro,.reserva fieldset', {y:24, autoAlpha:0, duration:.8, stagger:.08}, '.reserva');
+  once('.ticket', {yPercent:-12, scaleY:.6, autoAlpha:0, duration:1.1}, '.reserva');
+  once('.donde>*', {xPercent:-8, autoAlpha:0, duration:.9, stagger:.07}, '.donde');
+  once('.fgrid>*', {y:28, autoAlpha:0, duration:.8, stagger:.08}, 'footer');
+  gsap.from('.big', {yPercent:60, ease:'none', scrollTrigger:{trigger:'footer', start:'top bottom', end:'bottom bottom', scrub:true}});
+}
+}
+</script>
+</body>
+</html>
